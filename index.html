@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Rara</title>
+    <!-- Link Font Lucu dari Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* PENGATURAN DASAR (PINK SOFT) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 100%); /* Gradasi Pink Muda */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Latar Belakang Bunga/Warna Muda */
+        .background-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffcce0 15%, transparent 16%), radial-gradient(#ffcce0 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* KARTU UTAMA */
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+            border: 4px solid #fff0f5;
+            text-align: center;
+            position: relative;
+            animation: popUp 0.8s ease-out;
+        }
+
+        /* TEKS JUDUL */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b81;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            text-shadow: 2px 2px #ffe4e1;
+        }
+
+        /* AREA PESAN TEKS */
+        .message-box {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 30px;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px dashed #ffb6c1;
+            font-weight: 600;
+        }
+
+        /* TOMBOL PILIHAN */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .btn-yes {
+            background-color: #ff6b81;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-yes:hover {
+            background-color: #ff4757;
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background-color: #dcdde1;
+            color: #57606f;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ANIMASI FLOATING HEARTS (Bunga/Icons) */
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            display: none; /* Muncul kalau pilih Iya */
+        }
+
+        /* RESPONSIF HP */
+        @media (max-width: 400px) {
+            .message-box { font-size: 15px; }
+            h1 { font-size: 1.5rem; }
+        }
+        
+        /* Efek Ketikan (Mengetik sendiri) */
+        .typing-effect {
+            border-right: 2px solid #ff6b81;
+            animation: blink 1s stepEnd infinite;
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-decor"></div>
+
+    <div class="card">
+        <h1>💌 Untuk Kamu, Rara 💌</h1>
+        
+        <div class="message-box" id="msgContent">
+            <p class="typing-effect">HAAIIIII raraaa...</p>
+            <!-- Teks kamu nanti akan muncul di sini dengan efek urut -->
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-no" onclick="tolak()">Gak Deh</button>
+            <button class="btn btn-yes" onclick="terima()">IYA</button>
+        </div>
+    </div>
+
+    <!-- Container untuk ledakan hati/jatuh -->
+    <div class="hearts" id="celebration">
+        <canvas id="confetti"></canvas>
+    </div>
+
+    <script>
+        // Teks lengkap kamu
+        const fullText = "HAAIIIII raraaa, piiipaangg harii inii mauu bilaaangg sesuaatuu niihhh, emmm tapii raraaa wajibb jawab yaaa, payaaa mungkin setelah berapa lama ki kenal banyak mungkin hal yang raraa ngga sukaa darii pipaangg, dan mungkin juga piiipaangg belum sempurna dii segala hal, masi banyak yang piiipaangg haruuss lakukaan untuk bahagiakan payaaaa, pipaangg jujurr susah bicara langsung ke payaa, payaaaaa sayang jadii pacar nyaa akuu yaaahh, temeninn piiipaangg untuk hadapi cobaan yang adaa, tmenin pipang dari Nol yah sampai semua hal yang kita mau bisa kita milikii yaaa payaaaa 💐💐💐💐, piiipaangg haraaapp payaa bilaangg IYA walaupunn piiipaangg nggaa sempurna dan ngga kayaa 🩷🩷🩷🩷🩷";
+
+        const msgBox = document.getElementById('msgContent');
+        let index = 0;
+
+        // Fungsi Efek Ketik (Typing Effect)
+        function typeWriter() {
+            if (index < fullText.length) {
+                // Jika menemukan spasi dua kali atau Emoji, langsung tampilkan blok itu
+                // Ini mempercepat proses pengetikan
+                msgBox.innerHTML = fullText.substring(0, index + 1).replace("💐💐💐💐", "<br><br>💐💐💐💐<br><br>").replace("🩷🩷🩷🩷🩷", "<br>🩷🩷🩷🩷🩷");
+                
+                // Cek apakah karakter berikutnya itu spasi/spesial
+                // Jika ingin responsif sedikit lebih cepat, index++ bisa diubah
+                index++;
+                
+                // Sedikit delay agar terlihat seperti mengetik
+                setTimeout(typeWriter, 40); 
+            } else {
+                // Hapus kursor kedip
+                msgBox.classList.remove('typing-effect');
+            }
+        }
+
+        // Jalankan efek ketik saat halaman load
+        window.onload = typeWriter;
+
+        function terima() {
+            alert("YEEEAY! Pipang jadi happybb bangett 😭💖");
+            // Bisa tambahkan musik atau ledakan warna di sini
+            spawnConfetti();
+        }
+
+        function tolak() {
+            alert("yaahhh jarangg, pipang tantanggg 😢");
+        }
+
+        // Sederhana Confetti (Potongan kertas warna pink)
+        function spawnConfetti() {
+            const colors = ['#ffc0cb', '#ff69b4', '#ff1493', '#ffffff'];
+            for(let i=0; i<100; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['💗', '💖', '💐', '🩷'][Math.floor(Math.random()*4)];
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-10vh';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animation = (Math.random() * 2 + 2) + 's linear';
+                heart.style.zIndex = '1000';
+                document.body.appendChild(heart);
+
+                // Animasi Jatuh
+                let y = -10;
+                let x = parseFloat(heart.style.left);
+                let r = Math.random() * 10 - 5;
+                let interval = setInterval(() => {
+                    y += 5;
+                    x += Math.sin(y / 20) * 2;
+                    heart.style.top = y + 'vh';
+                    heart.style.left = x + 'vw';
+                    heart.style.transform = `rotate(${y}deg)`;
+                    if (y > 110) {
+                        clearInterval(interval);
+                        heart.remove();
+                    }
+                }, 20);
+            }
+        }
+    </script>
+</body>
+</html>
